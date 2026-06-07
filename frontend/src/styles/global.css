@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Định nghĩa custom dark variant cho Tailwind CSS v4 (Sử dụng class selector thay vì media query mặc định) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cyber-bg: #07070d;
+  --color-cyber-card: rgba(15, 15, 27, 0.7);
+  --color-cyber-border: rgba(255, 255, 255, 0.06);
+  --color-cyber-cyan: #00f0ff;
+  --color-cyber-neonCyan: rgba(0, 240, 255, 0.15);
+  --color-cyber-amber: #ffb700;
+  --color-cyber-neonAmber: rgba(255, 183, 0, 0.15);
+  --color-cyber-red: #ff0055;
+  --color-cyber-neonRed: rgba(255, 0, 85, 0.15);
+  --color-cyber-green: #00ff66;
+  --color-cyber-textMuted: #8f92a1;
+
+  --shadow-neonCyan: 0 0 15px rgba(0, 240, 255, 0.45);
+  --shadow-neonAmber: 0 0 15px rgba(255, 183, 0, 0.45);
+  --shadow-neonRed: 0 0 20px rgba(255, 0, 85, 0.6);
+}
+
+/* Custom Utilities */
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism utility - adapts to dark/light mode automatically */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .glass {
+  background: var(--color-cyber-card);
+  border: 1px solid var(--color-cyber-border);
+}
+
+/* Pulse keyframes for active security light */
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.4);
+    border-color: rgba(255, 0, 85, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 0, 85, 0.9);
+    border-color: rgba(255, 0, 85, 1);
+  }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 1.8s infinite;
+}
+
+/* Red full screen flash for intrusion alerts */
+@keyframes red-flash {
+  0%, 100% {
+    background-color: rgba(255, 0, 85, 0);
+  }
+  50% {
+    background-color: rgba(255, 0, 85, 0.25);
+  }
+}
+
+.animate-red-flash {
+  animation: red-flash 1.2s infinite;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

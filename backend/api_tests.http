@@ -1,0 +1,88 @@
+@baseUrl = http://localhost:5000
+@apiKey = esp32_secret_api_key_secure_xyz
+
+# ==========================================
+# 1. AUTHENTICATION & USER ENDPOINTS
+# ==========================================
+
+### Đăng nhập (Lấy JWT Token)
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password123"
+}
+
+### Lưu token từ kết quả đăng nhập phía trên vào biến để sử dụng
+@authToken = {{login.response.body.token}}
+
+
+### Lấy trạng thái thiết bị (Đèn, Chế độ, Trạng thái online)
+GET {{baseUrl}}/api/device/status
+Authorization: Bearer {{authToken}}
+
+
+### Bật/Tắt đèn từ Web UI (status: 1 = Bật, 0 = Tắt)
+POST {{baseUrl}}/api/device/toggle
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "status": 1
+}
+
+
+### Chuyển đổi chế độ hoạt động (mode: MANUAL / AUTO / SECURITY)
+POST {{baseUrl}}/api/device/mode
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "mode": "MANUAL"
+}
+
+
+### Lấy lịch sử hoạt động (logs)
+GET {{baseUrl}}/api/logs
+Authorization: Bearer {{authToken}}
+
+
+# ==========================================
+# 2. ESP32 HARDWARE ENDPOINTS
+# ==========================================
+
+### ESP32 đồng bộ trạng thái (GET Polling)
+GET {{baseUrl}}/api/hardware/sync
+x-api-key: {{apiKey}}
+
+
+### ESP32 gửi dữ liệu khi phát hiện chuyển động (PIR Motion Detected = 1)
+POST {{baseUrl}}/api/hardware/sensor
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "sensor": "PIR",
+  "motion_detected": 1
+}
+
+
+### ESP32 gửi dữ liệu khi không còn chuyển động (PIR Motion Detected = 0)
+POST {{baseUrl}}/api/hardware/sensor
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "sensor": "PIR",
+  "motion_detected": 0
+}
+
+
+# ==========================================
+# 3. SERVER HEALTHCHECK
+# ==========================================
+
+### Kiểm tra sức khỏe của server
+GET {{baseUrl}}/health
